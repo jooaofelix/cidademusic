@@ -417,12 +417,17 @@ header.header-logo-menu-centered.scrolled{
 }
 
 
-/* vídeo único grande */
-.video-feature{
-  width:min(1040px,100%);
+/* lançamentos em destaque */
+.videos-grid{
+  width:min(1120px,100%);
   margin:34px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.video-feature{
   border:1px solid var(--line);
-  border-radius:32px;
+  border-radius:28px;
   overflow:hidden;
   background:rgba(243,235,221,.04);
   box-shadow:0 30px 90px rgba(0,0,0,.35);
@@ -435,6 +440,7 @@ header.header-logo-menu-centered.scrolled{
   display:block;
 }
 @media(max-width:720px){
+  .videos-grid{grid-template-columns:1fr;gap:18px}
   .video-feature{border-radius:22px}
 }
 
@@ -779,11 +785,19 @@ header.header-logo-menu-centered.scrolled{
       <h2>Nossos <em>lançamentos</em></h2>
     </div>
 
-<div class="video-feature video-cover-card reveal" data-video="https://www.youtube.com/embed/iqF2LdenYNE?autoplay=1&rel=0">
-  <img src="https://img.youtube.com/vi/iqF2LdenYNE/maxresdefault.jpg" alt="Capa do vídeo CIDADE MUSIC ao vivo" class="video-cover-img">
-  <button class="video-play-button" type="button" aria-label="Assistir vídeo">
-    <span></span>
-  </button>
+<div class="videos-grid">
+  <div class="video-feature video-cover-card reveal" data-video="https://www.youtube.com/embed/9lDytkaRi0E?autoplay=1&rel=0">
+    <img src="https://img.youtube.com/vi/9lDytkaRi0E/maxresdefault.jpg" alt="Capa do último lançamento da CIDADE MUSIC" class="video-cover-img">
+    <button class="video-play-button" type="button" aria-label="Assistir último lançamento">
+      <span></span>
+    </button>
+  </div>
+  <div class="video-feature video-cover-card reveal" data-video="https://www.youtube.com/embed/iqF2LdenYNE?autoplay=1&rel=0">
+    <img src="https://img.youtube.com/vi/iqF2LdenYNE/maxresdefault.jpg" alt="Capa de lançamento anterior da CIDADE MUSIC" class="video-cover-img">
+    <button class="video-play-button" type="button" aria-label="Assistir lançamento anterior">
+      <span></span>
+    </button>
+  </div>
 </div>
 
   </div>
@@ -824,7 +838,7 @@ header.header-logo-menu-centered.scrolled{
       </div>
       <div class="field row">
         <div><label>Rede social</label><input name="rede_social" placeholder="Instagram, TikTok, YouTube..."></div>
-        <div><label>Denominação</label><input name="denominacao" placeholder="Ex: Batista, Assembleia, Presbiteriana..."></div>
+        <div><label>Faz parte da Rede Inspire?</label><select name="rede_inspire"><option value="">Selecione</option><option>Sim</option><option>Não</option></select></div>
       </div>
       <div class="field row">
         <div><label>Como encontrou a gente?</label>
@@ -927,7 +941,7 @@ form.addEventListener('submit', async function(e){
     tipo:g('tipo'),
     data:g('data'),
     rede_social:g('rede_social'),
-    denominacao:g('denominacao'),
+    rede_inspire:g('rede_inspire'),
     origem:g('origem'),
     estrutura:g('estrutura'),
     mensagem:g('mensagem'),
@@ -946,7 +960,7 @@ WhatsApp: ${dados.whatsapp}
 Tipo de evento: ${dados.tipo}
 Data pretendida: ${dados.data}
 Rede social: ${dados.rede_social}
-Denominação: ${dados.denominacao}
+Faz parte da Rede Inspire?: ${dados.rede_inspire}
 Como encontrou a gente: ${dados.origem}
 Estrutura: ${dados.estrutura}
 Enviado em: ${dados.enviado_em}
